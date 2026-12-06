@@ -74,11 +74,11 @@ export const SITE_CONFIG = {
 
   favicon: "/favicon.ico",
 
-  logo: "/images/global/logo/logo.webp",
+  logo: "/images/global/logo/logo.png",
 
-  logoDark: "/images/global/logo/logo.webp",
+  logoDark: "/images/global/logo/logo.png",
 
-  ogImage: "/images/global/logo/logo.webp",
+  ogImage: "/images/global/logo/logo.png",
 
   twitterImage: "/images/seo/twitter-image.jpg",
 
