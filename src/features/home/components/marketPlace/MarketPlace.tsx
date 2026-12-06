@@ -4,7 +4,7 @@ import { MARKETPLACES } from "./data";
 
 
 /**
- * "Available on" strip — the gradient pill bar from the design.
+ * "Available on" strip - the gradient pill bar from the design.
  *
  * Layout note: the bar STRADDLES the boundary between the Products
  * section (butter yellow) above and the section below. The negative
@@ -21,10 +21,11 @@ export function MarketPlace() {
       aria-label="Where to buy"
       className="relative z-10 -mt-8 mb-10 sm:-mt-10 sm:mb-14"
     >
-      <div className="bg-brand-gradient flex flex-col items-center gap-4 rounded-3xl px-6 py-5 shadow-xl sm:flex-row sm:justify-center sm:gap-8 sm:rounded-full sm:px-10">
+      <div className="bg-brand-gradient flex flex-col items-center gap-3 rounded-3xl px-4 py-5 shadow-xl sm:flex-row sm:justify-center sm:gap-8 sm:rounded-full sm:px-10">
         <p className="text-base font-semibold text-white sm:text-lg">Available on</p>
 
-        <ul className="flex flex-wrap items-center justify-center gap-3 sm:gap-4">
+        {/* Three equal columns on phones, so no pill drops to a second row alone */}
+        <ul className="grid w-full max-w-sm grid-cols-3 gap-2 sm:flex sm:w-auto sm:max-w-none sm:items-center sm:gap-4">
           {MARKETPLACES.map((market) => (
             <li key={market.id}>
               <a
@@ -32,7 +33,7 @@ export function MarketPlace() {
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label={`Buy on ${market.name} (opens in a new tab)`}
-                className="flex h-10 w-28 items-center justify-center rounded-full bg-white px-4 shadow-sm transition-transform duration-200 hover:scale-105 sm:w-32"
+                className="flex h-10 w-full items-center justify-center rounded-full bg-white px-3 shadow-sm transition-transform duration-200 hover:scale-105 sm:w-32 sm:px-4"
               >
                 <Image
                   src={market.image}

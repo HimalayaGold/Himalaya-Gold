@@ -1,33 +1,32 @@
-"use client";
-
-import { motion } from "framer-motion";
 import { Container } from "@/components/layout/Container";
-import { SITE_CONFIG } from "@/constants/site";
 import { HeroMedia } from "./HeroMedia";
 import { HeroText } from "./HeroText";
 
+/**
+ * Home page hero. Server component: only the media and the text animate.
+ *
+ * Height follows the ARTWORK, not just the screen, so packs and faces are
+ * never cropped:
+ * - Mobile: fills the screen, but never shorter than 190vw (the headline would
+ *   touch the face) or taller than 222vw (the artwork's own ratio).
+ * - 640px and up: locked to the banner's 1440 x 780 ratio.
+ */
 export function Hero() {
   return (
-    <section aria-label="Introduction" className="bg-brand-gradient relative overflow-hidden min-h-screen w-full">
+    <section
+      aria-label="Introduction"
+      className="relative h-svh max-h-[222vw] min-h-[190vw] w-full overflow-hidden bg-cream-50 sm:aspect-1440/780 sm:h-auto sm:max-h-none sm:min-h-104"
+    >
       <HeroMedia />
-      {/* <Container className="relative z-10 flex min-h-[460px] items-center pt-28 pb-14 sm:min-h-[520px]">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, ease: "easeOut" }}
-          className="max-w-md lg:max-w-lg"
-        >
-          <h1 className="text-3xl leading-snug font-semibold text-gold-300 sm:text-4xl lg:text-[2.75rem]">
-            Not just Rice.
-            <br />
-            It&apos;s a golden experience.
-          </h1>
-          <p className="mt-4 max-w-sm text-sm leading-relaxed text-cream-100/85 sm:text-base">
-            {SITE_CONFIG.description}
-          </p>
-        </motion.div>
-      </Container> */}
-      <HeroText />
+
+      {/* The empty area of the artwork: from below the navbar (top-21) down to
+          the face on mobile / the rice packs on desktop. Text is centered in it.
+          pointer-events-none or this layer swallows swipes on the carousel. */}
+      <div className="pointer-events-none absolute inset-x-0 top-21 bottom-[120vw] z-10 flex items-center sm:bottom-[46%]">
+        <Container>
+          <HeroText />
+        </Container>
+      </div>
     </section>
   );
 }

@@ -2,7 +2,7 @@
 
 @theme {
   /* ------------------------------------------------------------------
-   * HIMALAYA GOLD — one fixed theme. No light/dark modes, ever.
+   * HIMALAYA GOLD - one fixed theme. No light/dark modes, ever.
    * ---------------------------------------------------------------- */
 
   /* The three gradient colors (exact design values) */
@@ -14,7 +14,7 @@
   --color-cream-50: #fffff2;
   --color-brick-500: #f01f25;
 
-  /* Supporting tints — REQUIRED by existing components:
+  /* Supporting tints - REQUIRED by existing components:
      gold-300 (hero headline), gold-500/600 (Button secondary),
      cream-100 (light text on dark surfaces), maroon-50 (hover tint) */
   --color-cream-100: #faf4dd;
@@ -23,9 +23,15 @@
   --color-gold-600: #b98621;
   --color-maroon-50: #fbeceb;
 
-  --color-butter-100: #FFF0AE;
-  /* Fonts — Montserrat for body (as --font-sans it becomes Tailwind's
-     default sans stack), Amita for display headings */
+  /* Products section background */
+  --color-butter-100: #fff0ae;
+
+  /* Fonts
+     --font-sans    -> Montserrat. Tailwind uses it as the default font for
+                       the whole page, so body text AND headings get it.
+     --font-display -> Amita. Opt-in only, via the `font-display` class.
+                       Never applied globally: the design sets headings
+                       in Montserrat. */
   --font-sans: var(--font-montserrat);
   --font-display: var(--font-amita);
 
@@ -43,13 +49,9 @@
       var(--color-orange-600) 100%);
 }
 
-/* Display font for headings (body text inherits Montserrat via --font-sans) */
-h1,
-h2,
-h3,
-h4 {
-  font-family: var(--font-display), Georgia, serif;
-}
+/* NOTE: there is intentionally NO global `h1, h2, h3, h4 { font-family }`
+   rule. Headings inherit Montserrat from --font-sans to match the design.
+   If a specific element needs Amita, add `font-display` to that element. */
 
 /* Visible focus ring for keyboard navigation (accessibility requirement) */
 :focus-visible {
