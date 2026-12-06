@@ -17,7 +17,7 @@ interface UseAutoAdvanceOptions {
  * - Returns the active index plus setters for manual control.
  * - Pauses when `paused` is true (hover/focus) so users can read.
  * - The interval is recreated whenever deps change and always cleared
- *   on cleanup — no leaked timers, a classic React bug this avoids.
+ *   on cleanup - no leaked timers, a classic React bug this avoids.
  * - `goTo` also RESETS the timer, so a manual jump gives you a full
  *   interval to read before the next auto-advance.
  */
@@ -39,7 +39,8 @@ export function useAutoAdvance({
     return () => {
       if (timerRef.current) clearInterval(timerRef.current);
     };
-  }, [count, intervalMs, paused]);
+    // activeIndex is a dependency so any change, including goTo, restarts the timer.
+  }, [activeIndex, count, intervalMs, paused]);
 
   const goTo = (index: number) => setActiveIndex(((index % count) + count) % count);
 

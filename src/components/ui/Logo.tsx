@@ -15,7 +15,7 @@ export function Logo({ className }: LogoProps) {
       aria-label={`${SITE_CONFIG.name} — Home`}
     >
       <Image
-        src="/images/global/logo/logo.webp"
+        src="/images/global/logo/logo.png"
         alt={SITE_CONFIG.name}
         width={144}
         height={48}
